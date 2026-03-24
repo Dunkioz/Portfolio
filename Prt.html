@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Stratégie & Création Visuelle</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --card-bg: #141414;
+            --text: #ffffff;
+            --text-dim: #888;
+            --accent: #f3f3f3; /* Blanc pur pour l'élégance */
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            scroll-behavior: smooth;
+        }
+
+        /* --- Navigation --- */
+        nav {
+            padding: 40px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+        }
+
+        .logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-style: italic; }
+        nav a { color: var(--text-dim); text-decoration: none; margin-left: 30px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; transition: 0.3s; }
+        nav a:hover { color: var(--text); }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 10%;
+            max-width: 900px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-dim);
+            max-width: 600px;
+            font-weight: 300;
+        }
+
+        /* --- Grille de Projets --- */
+        .work { padding: 100px 10%; }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 40px;
+        }
+
+        .project {
+            group: relative;
+            cursor: pointer;
+        }
+
+        .project-image {
+            background: #222; /* Remplace par tes images */
+            height: 300px;
+            width: 100%;
+            border-radius: 2px;
+            transition: 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 1px solid #1a1a1a;
+        }
+
+        .project:hover .project-image { border-color: #444; }
+
+        .project-info { margin-top: 15px; }
+        .project-tag { font-size: 0.7rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 2px; }
+        .project-title { font-size: 1.2rem; margin: 5px 0; }
+
+        /* --- Section Contact --- */
+        .contact {
+            padding: 100px 10%;
+            background: var(--card-bg);
+            text-align: center;
+        }
+
+        .contact h2 { font-family: 'Playfair Display', serif; font-size: 3rem; margin-bottom: 30px; }
+        .btn-contact {
+            padding: 15px 40px;
+            border: 1px solid var(--text);
+            color: var(--text);
+            text-decoration: none;
+            display: inline-block;
+            transition: 0.3s;
+        }
+        .btn-contact:hover { background: var(--text); color: var(--bg); }
+
+        footer { padding: 40px; text-align: center; font-size: 0.8rem; color: #444; }
+
+        @media (max-width: 768px) {
+            .grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">TonNom.</div>
+        <div>
+            <a href="#projets">Projets</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>L'image au service de la <span style="font-style: italic;">stratégie</span>.</h1>
+        <p>Expert en communication visuelle, je conçois des univers graphiques et des campagnes vidéo qui captivent et convertissent.</p>
+    </section>
+
+    <section class="work" id="projets">
+        <div class="grid">
+            <div class="project">
+                <div class="project-image">
+                   <span style="color:#333">[ VISUEL PHOTOSHOP ]</span>
+                </div>
+                <div class="project-info">
+                    <div class="project-tag">Branding • Photoshop</div>
+                    <h3 class="project-title">Campagne "Équinoxe"</h3>
+                </div>
+            </div>
+
+            <div class="project">
+                <div class="project-image">
+                    <span style="color:#333">[ REEL / VIDÉO ]</span>
+                </div>
+                <div class="project-info">
+                    <div class="project-tag">Stratégie Social Media • Vidéo</div>
+                    <h3 class="project-title">Lancement Produit X</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <h2>Un projet en tête ?</h2>
+        <p style="color: var(--text-dim); margin-bottom: 40px;">Parlons de votre prochaine campagne.</p>
+        <a href="mailto:tonmail@exemple.com" class="btn-contact">Me contacter</a>
+    </section>
+
+    <footer>
+        &copy; 2026 — Portfolio Stratégie & Création.
+    </footer>
+
+</body>
+</html>
